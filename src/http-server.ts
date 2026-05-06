@@ -244,8 +244,8 @@ export function createHttpServer(options: HttpServerOptions = {}): HttpServerIns
       // New initialization request
       logger.info('Creating new MCP session');
 
-      // Create a new server instance for this session
-      const server = await getSharedServer();
+      // Fresh Server per session — MCP SDK 1.20+ rejects connect() on a reused Server
+      const server = await serverFactory(state.awUrl);
 
       const transport = new StreamableHTTPServerTransport({
         sessionIdGenerator: () => randomUUID(),
@@ -384,7 +384,7 @@ export function createHttpServer(options: HttpServerOptions = {}): HttpServerIns
 
       logger.info(`Pure SSE session created with ID: ${newSessionId}`);
 
-      const server = await getSharedServer();
+      const server = await serverFactory(state.awUrl);
 
       const sessionData = { transport, server };
       state.sessions.set(newSessionId, sessionData);
