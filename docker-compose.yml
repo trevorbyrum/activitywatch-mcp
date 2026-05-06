@@ -2,15 +2,14 @@ services:
   activitywatch-mcp-http:
     image: ghcr.io/auriora/activitywatch-mcp:latest
     container_name: activitywatch-mcp-http
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     environment:
       MCP_PORT: ${MCP_PORT:-3000}
-      AW_URL: ${AW_URL:-http://localhost:5600}
+      AW_URL: ${AW_URL:-http://host.docker.internal:5600}
       LOG_LEVEL: ${LOG_LEVEL:-INFO}
     ports:
       - "${MCP_PORT:-3000}:3000"
-    networks:
-      - default
-      - activitywatch
     healthcheck:
       test: ["CMD", "node", "/app/healthcheck.js"]
       interval: 30s
@@ -21,20 +20,13 @@ services:
 
   activitywatch-mcp-stdio:
     image: ghcr.io/auriora/activitywatch-mcp:latest
-    container_name: activitywatch-mcp-stdio
     command: ["stdio"]
     stdin_open: true
     tty: true
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     environment:
-      AW_URL: ${AW_URL:-http://localhost:5600}
+      AW_URL: ${AW_URL:-http://host.docker.internal:5600}
       LOG_LEVEL: ${LOG_LEVEL:-INFO}
     profiles:
       - stdio
-    networks:
-      - default
-      - activitywatch
-
-networks:
-  activitywatch:
-    external: true
-    name: activitywatch_default

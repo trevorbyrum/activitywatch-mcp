@@ -8,5 +8,5 @@ services:
   activitywatch-mcp-stdio:
     build:
       context: .
-      dockerfile: docker/Dockerfiles
+      dockerfile: docker/Dockerfile
     image: ghcr.io/auriora/activitywatch-mcp:dev
